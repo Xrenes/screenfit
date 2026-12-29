@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScreenFit — make a damaged screen usable again</title>
+<meta name="description" content="ScreenFit hides a dead strip of your screen: windows, the mouse and the taskbar stay in the part that still works.">
+<meta name="theme-color" content="#0b0f17">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root { --bg:#0b0f17; --fg:#e8ecf3; --muted:#9aa4b5; --amber:#ffb020; --card:rgba(20,26,38,.72); --line:rgba(255,255,255,.09); }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  #scene { position:fixed; inset:0; width:100%; height:100%; z-index:0; display:block; }
+  main { position:relative; z-index:1; max-width:1040px; margin:0 auto; padding:0 24px 80px; }
+  header { display:flex; align-items:center; gap:12px; padding:22px 0; }
+  header img { width:36px; height:36px; }
+  header b { font-size:18px; letter-spacing:.3px; }
+  header nav { margin-left:auto; display:flex; gap:18px; }
+  header nav a { color:var(--muted); text-decoration:none; font-size:14px; }
+  header nav a:hover { color:var(--fg); }
+  .hero { min-height:72vh; display:flex; flex-direction:column; justify-content:center; max-width:620px; }
+  h1 { font-size:clamp(34px,6vw,58px); line-height:1.08; margin:0 0 18px; letter-spacing:-1px; }
+  h1 span { color:var(--amber); }
+  .lead { font-size:19px; color:var(--muted); margin:0 0 30px; }
+  .btns { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:13px 20px; border-radius:10px; font-weight:600; text-decoration:none; border:1px solid var(--line); color:var(--fg); background:var(--card); backdrop-filter:blur(8px); cursor:pointer; font-size:15px; }
+  .btn.primary { background:var(--amber); color:#1a1200; border-color:transparent; }
+  .btn:hover { filter:brightness(1.1); }
+  .btn[hidden] { display:none; }
+  section { margin-top:70px; }
+  h2 { font-size:28px; margin:0 0 20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; backdrop-filter:blur(10px); }
+  .card h3 { margin:0 0 6px; font-size:17px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  .dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+  .dl .card h3 { font-size:21px; display:flex; align-items:center; gap:10px; }
+  .tag { font-size:12px; font-weight:600; padding:2px 9px; border-radius:99px; background:rgba(255,176,32,.16); color:var(--amber); }
+  .tag.soon { background:rgba(255,255,255,.08); color:var(--muted); }
+  .dl ul { color:var(--muted); font-size:15px; padding-left:18px; margin:10px 0 18px; }
+  ol.steps { color:var(--muted); padding-left:20px; }
+  ol.steps li { margin:6px 0; }
+  ol.steps b { color:var(--fg); }
+  code { background:rgba(255,255,255,.07); padding:1px 6px; border-radius:5px; font-size:14px; }
+  footer { margin-top:80px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); padding-top:20px; }
+  footer a { color:var(--muted); }
+  @media (prefers-reduced-motion: reduce) { #scene { opacity:.6; } }
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<main>
+  <header>
+    <img src="icon-192.png" alt="">
+    <b>ScreenFit</b>
+    <nav><a href="#features">Features</a><a href="#download">Download</a><a href="#how">How it works</a><a href="https://github.com/Xrenes/screenfit">GitHub</a></nav>
+  </header>
+
+  <div class="hero">
+    <h1>Part of your screen is dead?<br><span>Keep using the rest.</span></h1>
+    <p class="lead">ScreenFit marks off the broken strip of your display. Windows, the mouse and the taskbar stay in the part that still works — automatically, every time your computer starts.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/Xrenes/screenfit/releases/latest/download/ScreenFit.exe">Download for Windows</a>
+      <a class="btn" href="#download">Linux</a>
+      <button class="btn" id="install" hidden>Install this page as an app</button>
+    </div>
+  </div>
+
+  <section id="features">
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card"><h3>Measure your way</h3><p>Type the height in centimetres, or draw a box over the dead area with the mouse.</p></div>
+      <div class="card"><h3>Screen ends where it works</h3><p>Maximised windows and new windows stop at the edge of the working area.</p></div>
+      <div class="card"><h3>Taskbar on any side</h3><p>Top, bottom, left or right — with the icons centred or at the side.</p></div>
+      <div class="card"><h3>Mouse stays out</h3><p>The pointer can't get lost in the black part.</p></div>
+      <div class="card"><h3>Window rescue</h3><p>Windows that slide into the dead strip are moved back. Shortcut: <code>Ctrl+Alt+R</code>.</p></div>
+      <div class="card"><h3>Any setup</h3><p>Landscape or portrait, main screen or second screen.</p></div>
+    </div>
+  </section>
+
+  <section id="download">
+    <h2>Download</h2>
+    <div class="dl">
+      <div class="card">
+        <h3>Windows <span class="tag">Ready</span></h3>
+        <ul>
+          <li>Windows 10 and Windows 11</li>
+          <li>One file, no admin rights needed</li>
+          <li>Starts with Windows and sits near the clock</li>
+        </ul>
+        <a class="btn primary" href="https://github.com/Xrenes/screenfit/releases/latest/download/ScreenFit.exe">Download ScreenFit.exe</a>
+      </div>
+      <div class="card">
+        <h3>Linux <span class="tag soon">Coming soon</span></h3>
+        <ul>
+          <li>Planned for desktops such as GNOME and KDE</li>
+          <li>Same idea: measure once, the dead strip stays off</li>
+          <li>Watch the GitHub page to hear when it's out</li>
+        </ul>
+        <a class="btn" href="https://github.com/Xrenes/screenfit">Follow on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>Run ScreenFit.exe.</b> It installs itself for your user account, so you don't need admin rights.</li>
+      <li><b>Pick the screen and the side</b> where the dead strip is, then enter its height or press <b>Mark it on screen</b>.</li>
+      <li><b>Press Fix my screen.</b> The taskbar moves above the strip, and from then on ScreenFit does it by itself when Windows starts.</li>
+      <li><b>Windows 11 only:</b> its taskbar can't move by itself, so ScreenFit offers to install the free, open-source <a href="https://github.com/valinet/ExplorerPatcher" style="color:var(--amber)">ExplorerPatcher</a>. You can remove it at any time.</li>
+    </ol>
+  </section>
+
+  <footer>ScreenFit · <a href="https://github.com/Xrenes/screenfit">Source on GitHub</a></footer>
+</main>
+
+<script>
+// ---------- 3D background: a slowly turning monitor with a dead strip, among floating cubes ----------
+(function () {
+  var c = document.getElementById('scene'), g = c.getContext('2d'), W, H, dpr;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  addEventListener('resize', size); size();
+
+  function box(cx, cy, cz, sx, sy, sz) {           // 8 corners and 6 faces of a box
+    var v = [];
+    for (var i = 0; i < 8; i++) v.push([cx + (i & 1 ? sx : -sx), cy + (i & 2 ? sy : -sy), cz + (i & 4 ? sz : -sz)]);
+    return { v: v, f: [[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]] };
+  }
+  // the monitor: panel, working area, dead strip, stand
+  var parts = [
+    { m: box(0, 0.05, 0, 1.6, 0.95, 0.06), col: [38, 46, 62] },
+    { m: box(0, 0.22, -0.065, 1.5, 0.7, 0.004), col: [40, 110, 210], glow: 1 },
+    { m: box(0, -0.66, -0.065, 1.5, 0.15, 0.004), col: [6, 6, 8] },
+    { m: box(0, -0.66, -0.07, 1.5, 0.006, 0.004), col: [255, 176, 32], glow: 1 },
+    { m: box(0, -1.25, 0.1, 0.12, 0.35, 0.05), col: [32, 38, 52] },
+    { m: box(0, -1.6, 0.1, 0.6, 0.03, 0.35), col: [32, 38, 52] }
+  ];
+  var cubes = [];
+  for (var i = 0; i < 26; i++) cubes.push({ p: [(Math.random() - .5) * 9, (Math.random() - .5) * 6, Math.random() * 6 - 1], s: .06 + Math.random() * .14, r: Math.random() * 6, v: (Math.random() - .5) * .6 });
+
+  var light = [0.4, 0.6, -0.7], mx = 0, my = 0;
+  addEventListener('pointermove', function (e) { mx = e.clientX / W - .5; my = e.clientY / H - .5; });
+
+  function rot(p, ay, ax) {
+    var x = p[0] * Math.cos(ay) + p[2] * Math.sin(ay), z = -p[0] * Math.sin(ay) + p[2] * Math.cos(ay);
+    var y = p[1] * Math.cos(ax) - z * Math.sin(ax); z = p[1] * Math.sin(ax) + z * Math.cos(ax);
+    return [x, y, z];
+  }
+  function draw(t) {
+    t *= 0.001;
+    g.clearRect(0, 0, W, H);
+    var grd = g.createRadialGradient(W * .7, H * .4, 0, W * .7, H * .4, Math.max(W, H) * .7);
+    grd.addColorStop(0, '#16233d'); grd.addColorStop(1, '#0b0f17'); g.fillStyle = grd; g.fillRect(0, 0, W, H);
+
+    var f = Math.min(W, H) * 0.9, ox = W > 820 ? W * 0.72 : W * 0.5, oy = H * 0.45, cam = 6;
+    var polys = [];
+    function add(mesh, col, glow, ay, ax, off, scale) {
+      var pts = mesh.v.map(function (p) {
+        var q = rot([p[0] * scale, p[1] * scale, p[2] * scale], ay, ax);
+        return [q[0] + off[0], q[1] + off[1], q[2] + off[2]];
+      });
+      mesh.f.forEach(function (fc) {
+        var a = pts[fc[0]], b = pts[fc[1]], d = pts[fc[2]];
+        var u = [b[0]-a[0], b[1]-a[1], b[2]-a[2]], w = [d[0]-a[0], d[1]-a[1], d[2]-a[2]];
+        var n = [u[1]*w[2]-u[2]*w[1], u[2]*w[0]-u[0]*w[2], u[0]*w[1]-u[1]*w[0]];
+        var l = Math.hypot(n[0], n[1], n[2]) || 1, cz = 0, pr = [];
+        fc.forEach(function (k) { var p = pts[k], zz = p[2] + cam; cz += zz; pr.push([ox + p[0] * f / zz, oy - p[1] * f / zz]); });
+        var sh = Math.abs((n[0]*light[0] + n[1]*light[1] + n[2]*light[2]) / l);
+        var k = glow ? 1 : 0.35 + 0.65 * sh;
+        polys.push({ z: cz / 4, pr: pr, c: 'rgb(' + (col[0]*k|0) + ',' + (col[1]*k|0) + ',' + (col[2]*k|0) + ')' });
+      });
+    }
+    var ay = Math.sin(t * 0.35) * 0.55 + mx * 0.6 - 0.35, ax = 0.12 + my * 0.3;
+    var mscale = W > 820 ? 1 : 0.75;
+    parts.forEach(function (p) { add(p.m, p.col, p.glow, ay, ax, [0, Math.sin(t * .8) * .05, 0], mscale); });
+    cubes.forEach(function (cb) {
+      var y = cb.p[1] + Math.sin(t * .5 + cb.r) * .3;
+      add(box(0, 0, 0, cb.s, cb.s, cb.s), cb.r > 3 ? [255, 176, 32] : [70, 120, 220], 0, cb.r + t * cb.v, cb.r * 2 + t * cb.v, [cb.p[0], y, cb.p[2]], 1);
+    });
+    polys.sort(function (a, b) { return b.z - a.z; });
+    polys.forEach(function (p) {
+      if (p.z < -cam + .5) return;
+      g.beginPath(); g.moveTo(p.pr[0][0], p.pr[0][1]);
+      for (var i = 1; i < p.pr.length; i++) g.lineTo(p.pr[i][0], p.pr[i][1]);
+      g.closePath(); g.fillStyle = p.c; g.fill();
+    });
+    g.fillStyle = 'rgba(11,15,23,0.25)'; g.fillRect(0, 0, W, H);  // keep text readable
+    if (!still) requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+// ---------- installable page ----------
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+var deferred, ib = document.getElementById('install');
+addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; ib.hidden = false; });
+ib.addEventListener('click', function () { if (!deferred) return; deferred.prompt(); deferred = null; ib.hidden = true; });
+</script>
+</body>
+</html>
