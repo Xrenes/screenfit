@@ -45,6 +45,9 @@
   ol.steps li { margin:6px 0; }
   ol.steps b { color:var(--fg); }
   code { background:rgba(255,255,255,.07); padding:1px 6px; border-radius:5px; font-size:14px; }
+  .cmd { display:flex; gap:8px; align-items:stretch; }
+  .cmd code { flex:1; padding:10px; font-size:12.5px; word-break:break-all; }
+  .cmd .btn { padding:8px 14px; }
   footer { margin-top:80px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); padding-top:20px; }
   footer a { color:var(--muted); }
   @media (prefers-reduced-motion: reduce) { #scene { opacity:.6; } }
@@ -62,17 +65,21 @@
   <div class="hero">
     <h1>Part of your screen is dead?<br><span>Keep using the rest.</span></h1>
     <p class="lead">ScreenFit marks off the broken strip of your display. Windows, the mouse and the taskbar stay in the part that still works — automatically, every time your computer starts.</p>
-    <div class="btns">
-      <a class="btn primary" href="https://github.com/Xrenes/screenfit/releases/latest/download/ScreenFit.exe">Download for Windows</a>
+    <div class="card" style="padding:18px 20px">
+      <div style="font-size:16px;font-weight:600;margin-bottom:4px">Install in 10 seconds</div>
+      <ol style="color:var(--muted);font-size:14px;margin:0 0 12px;padding-left:20px">
+        <li>Press <b style="color:var(--fg)">Win + R</b> on your keyboard (the Windows key and R together). A small "Run" box opens.</li>
+        <li>Press <b style="color:var(--fg)">Copy</b> below, then paste into the box with <b style="color:var(--fg)">Ctrl + V</b>.</li>
+        <li>Press <b style="color:var(--fg)">Enter</b>. ScreenFit downloads, installs itself and opens. No admin rights needed.</li>
+      </ol>
+      <div class="cmd"><code>powershell -ep bypass -c &quot;irm https://xrenes.github.io/screenfit/install.ps1 | iex&quot;</code><button class="btn" data-copy>Copy</button></div>
+      <div style="font-size:14px;color:var(--muted);margin:14px 0 6px"><b style="color:var(--fg)">To uninstall</b>, do the same with this line (or use Settings › Apps, or the Uninstall button inside ScreenFit):</div>
+      <div class="cmd"><code>powershell -ep bypass -c &quot;irm https://xrenes.github.io/screenfit/uninstall.ps1 | iex&quot;</code><button class="btn" data-copy>Copy</button></div>
+    </div>
+    <div class="btns" style="margin-top:18px">
+      <a class="btn primary" href="https://github.com/Xrenes/screenfit/releases/latest/download/ScreenFit.exe">Or download ScreenFit.exe</a>
       <a class="btn" href="#download">Linux</a>
       <button class="btn" id="install" hidden>Install this page as an app</button>
-    </div>
-    <div class="card" style="margin-top:26px;padding:14px 16px">
-      <div style="font-size:14px;color:var(--muted);margin-bottom:8px"><b style="color:var(--fg)">Quick install:</b> press <b style="color:var(--fg)">Win + R</b>, paste this, press Enter</div>
-      <div style="display:flex;gap:8px;align-items:stretch">
-        <code id="herocmd" style="flex:1;padding:10px;font-size:12.5px;word-break:break-all">powershell -ep bypass -c &quot;irm https://xrenes.github.io/screenfit/install.ps1 | iex&quot;</code>
-        <button class="btn" id="herocopy" style="padding:8px 14px">Copy</button>
-      </div>
     </div>
   </div>
 
@@ -208,7 +215,7 @@
 })();
 
 document.getElementById('copycmd').addEventListener('click', function () { var b = this; navigator.clipboard.writeText(document.getElementById('runcmd').textContent).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }); });
-document.getElementById('herocopy').addEventListener('click', function () { var b = this; navigator.clipboard.writeText(document.getElementById('herocmd').textContent).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }); });
+document.querySelectorAll('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }); }); });
 // ---------- installable page ----------
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 var deferred, ib = document.getElementById('install');

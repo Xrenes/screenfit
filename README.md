@@ -9,6 +9,11 @@ ScreenFit is for screens with a dead (black) strip. It reserves that strip so wi
 powershell -ep bypass -c "irm https://xrenes.github.io/screenfit/install.ps1 | iex"
 ```
 
+**Uninstall:** the same way, with:
+```
+powershell -ep bypass -c "irm https://xrenes.github.io/screenfit/uninstall.ps1 | iex"
+```
+
 ## Features
 - Measure the strip in centimetres, or draw a box over it.
 - Works in landscape or portrait, and on the main or a second screen.
