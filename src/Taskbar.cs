@@ -401,10 +401,14 @@ namespace ScreenFit
             using (var wc = new WebClient())
             {
                 wc.Headers[HttpRequestHeader.UserAgent] = "ScreenFit";
-                wc.DownloadFile("https://github.com/valinet/ExplorerPatcher/releases/latest/download/" + asset, file);
+                byte[] data = wc.DownloadData("https://github.com/valinet/ExplorerPatcher/releases/latest/download/" + asset);
+                using (var sha = System.Security.Cryptography.SHA256.Create()) downloadedHash = sha.ComputeHash(data);
+                using (var fs = new FileStream(file, FileMode.CreateNew, FileAccess.Write, FileShare.None)) fs.Write(data, 0, data.Length);
             }
             return file;
         }
+
+        static byte[] downloadedHash;   // SHA-256 of what came from GitHub over HTTPS
 
         /// Runs the ExplorerPatcher installer; Windows asks the user for permission. Returns null on success.
         public static string RunInstaller(string file)
@@ -414,6 +418,12 @@ namespace ScreenFit
                 // Hold the file open (others may read, but not change or delete it) until the elevated
                 // installer has started, so it cannot be swapped between download and launch.
                 using (var guard = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read))
+                {
+                    // Through the locked handle, check the file is exactly what was downloaded.
+                    byte[] now;
+                    using (var sha = System.Security.Cryptography.SHA256.Create()) now = sha.ComputeHash(guard);
+                    if (downloadedHash == null || !System.Linq.Enumerable.SequenceEqual(now, downloadedHash))
+                        return "The downloaded installer was changed on disk, so ScreenFit did not run it.";
                 using (var p = Process.Start(new ProcessStartInfo(file) { UseShellExecute = true, Verb = "runas" }))
                 {
                     guard.Dispose();
@@ -421,6 +431,7 @@ namespace ScreenFit
                     int code = 0;
                     try { code = p.ExitCode; } catch { }
                     if (code != 0) return "The ExplorerPatcher installer stopped (code " + code + ").";
+                }
                 }
             }
             catch (Win32Exception ex)
