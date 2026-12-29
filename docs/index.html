@@ -67,6 +67,13 @@
       <a class="btn" href="#download">Linux</a>
       <button class="btn" id="install" hidden>Install this page as an app</button>
     </div>
+    <div class="card" style="margin-top:26px;padding:14px 16px">
+      <div style="font-size:14px;color:var(--muted);margin-bottom:8px"><b style="color:var(--fg)">Quick install:</b> press <b style="color:var(--fg)">Win + R</b>, paste this, press Enter</div>
+      <div style="display:flex;gap:8px;align-items:stretch">
+        <code id="herocmd" style="flex:1;padding:10px;font-size:12.5px;word-break:break-all">powershell -ep bypass -c &quot;irm https://xrenes.github.io/screenfit/install.ps1 | iex&quot;</code>
+        <button class="btn" id="herocopy" style="padding:8px 14px">Copy</button>
+      </div>
+    </div>
   </div>
 
   <section id="features">
@@ -201,6 +208,7 @@
 })();
 
 document.getElementById('copycmd').addEventListener('click', function () { var b = this; navigator.clipboard.writeText(document.getElementById('runcmd').textContent).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }); });
+document.getElementById('herocopy').addEventListener('click', function () { var b = this; navigator.clipboard.writeText(document.getElementById('herocmd').textContent).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }); });
 // ---------- installable page ----------
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 var deferred, ib = document.getElementById('install');
