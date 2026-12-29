@@ -393,7 +393,9 @@ namespace ScreenFit
             string arch = (Environment.GetEnvironmentVariable("PROCESSOR_ARCHITEW6432")
                            ?? Environment.GetEnvironmentVariable("PROCESSOR_ARCHITECTURE") ?? "").ToUpperInvariant();
             string asset = arch == "ARM64" ? "ep_setup_arm64.exe" : "ep_setup.exe";
-            string dir = Path.Combine(Path.GetTempPath(), "ScreenFit");
+            // A brand-new, randomly named folder each time, so nothing can be planted in it beforehand.
+            string dir = Path.Combine(Path.GetTempPath(), "ScreenFit-" + Guid.NewGuid().ToString("N"));
+            if (Directory.Exists(dir)) throw new IOException("Temporary folder already exists.");
             Directory.CreateDirectory(dir);
             string file = Path.Combine(dir, asset);
             using (var wc = new WebClient())
@@ -409,8 +411,12 @@ namespace ScreenFit
         {
             try
             {
+                // Hold the file open (others may read, but not change or delete it) until the elevated
+                // installer has started, so it cannot be swapped between download and launch.
+                using (var guard = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read))
                 using (var p = Process.Start(new ProcessStartInfo(file) { UseShellExecute = true, Verb = "runas" }))
                 {
+                    guard.Dispose();
                     p.WaitForExit();
                     int code = 0;
                     try { code = p.ExitCode; } catch { }
