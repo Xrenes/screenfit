@@ -24,7 +24,8 @@ powershell -ep bypass -c "irm https://xrenes.github.io/screenfit/uninstall.ps1 |
 ## Platforms
 | Platform | Status |
 |---|---|
-| Windows 10 / 11 | Ready |
+| Windows 11 | Ready (taskbar moves with the free ExplorerPatcher) |
+| Windows 10 (1703 or newer) | Ready (nothing extra needed) |
 | Linux | Planned |
 
 ## Build

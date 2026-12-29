@@ -36,7 +36,7 @@
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; backdrop-filter:blur(10px); }
   .card h3 { margin:0 0 6px; font-size:17px; }
   .card p { margin:0; color:var(--muted); font-size:15px; }
-  .dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+  .dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
   .dl .card h3 { font-size:21px; display:flex; align-items:center; gap:10px; }
   .tag { font-size:12px; font-weight:600; padding:2px 9px; border-radius:99px; background:rgba(255,176,32,.16); color:var(--amber); }
   .tag.soon { background:rgba(255,255,255,.08); color:var(--muted); }
@@ -99,18 +99,27 @@
     <h2>Download</h2>
     <div class="dl">
       <div class="card">
-        <h3>Windows <span class="tag">Ready</span></h3>
+        <h3>Windows 11 <span class="tag">Ready</span></h3>
         <ul>
-          <li>Windows 10 and Windows 11</li>
-          <li>One file, no admin rights needed</li>
-          <li>Starts with Windows and sits near the clock</li>
+          <li>Moves the taskbar above the dead strip, to any side</li>
+          <li>Start button and icons centered or at the side</li>
+          <li>Uses the free ExplorerPatcher for the taskbar; ScreenFit installs it for you when you agree</li>
         </ul>
-        <a class="btn primary" href="https://github.com/Xrenes/screenfit/releases/latest/download/ScreenFit.exe">Download ScreenFit.exe</a>
+        <a class="btn primary" href="https://github.com/Xrenes/screenfit/releases/latest/download/ScreenFit.exe">Download for Windows 11</a>
         <p style="color:var(--muted);font-size:14px;margin:18px 0 6px">Or press <b style="color:var(--fg)">Win + R</b>, paste this and press Enter:</p>
-        <div style="display:flex;gap:8px;align-items:stretch">
-          <code id="runcmd" style="flex:1;padding:10px;font-size:12.5px;word-break:break-all">powershell -ep bypass -c &quot;irm https://xrenes.github.io/screenfit/install.ps1 | iex&quot;</code>
-          <button class="btn" id="copycmd" style="padding:8px 14px">Copy</button>
-        </div>
+        <div class="cmd"><code>powershell -ep bypass -c &quot;irm https://xrenes.github.io/screenfit/install.ps1 | iex&quot;</code><button class="btn" data-copy>Copy</button></div>
+      </div>
+      <div class="card">
+        <h3>Windows 10 <span class="tag">Ready</span></h3>
+        <ul>
+          <li>Works with the normal Windows 10 taskbar, nothing extra to install</li>
+          <li>Taskbar on any side; icons stay at the side (Windows 10 can't center them)</li>
+          <li>Needs Windows 10 version 1703 or newer (any up-to-date Windows 10)</li>
+        </ul>
+        <a class="btn primary" href="https://github.com/Xrenes/screenfit/releases/latest/download/ScreenFit.exe">Download for Windows 10</a>
+        <p style="color:var(--muted);font-size:14px;margin:18px 0 6px">Or press <b style="color:var(--fg)">Win + R</b>, paste this and press Enter:</p>
+        <div class="cmd"><code>powershell -ep bypass -c &quot;irm https://xrenes.github.io/screenfit/install.ps1 | iex&quot;</code><button class="btn" data-copy>Copy</button></div>
+        <p style="color:var(--muted);font-size:13px;margin:12px 0 0">It's the same program as the Windows 11 download: ScreenFit sees which Windows it runs on and sets itself up to match.</p>
       </div>
       <div class="card">
         <h3>Linux <span class="tag soon">Coming soon</span></h3>
@@ -214,7 +223,6 @@
   requestAnimationFrame(draw);
 })();
 
-document.getElementById('copycmd').addEventListener('click', function () { var b = this; navigator.clipboard.writeText(document.getElementById('runcmd').textContent).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }); });
 document.querySelectorAll('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }); }); });
 // ---------- installable page ----------
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
