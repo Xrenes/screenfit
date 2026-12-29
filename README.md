@@ -4,6 +4,11 @@ ScreenFit is for screens with a dead (black) strip. It reserves that strip so wi
 
 **Website:** https://xrenes.github.io/screenfit/ · **Download:** [ScreenFit.exe](https://github.com/Xrenes/screenfit/releases/latest/download/ScreenFit.exe)
 
+**Quick install:** press Win+R, paste this and press Enter:
+```r
+powershell -ep bypass -c "irm https://xrenes.github.io/screenfit/install.ps1 | iex"
+```r
+
 ## Features
 - Measure the strip in centimetres, or draw a box over it.
 - Works in landscape or portrait, and on the main or a second screen.

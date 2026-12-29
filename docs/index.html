@@ -92,6 +92,11 @@
           <li>Starts with Windows and sits near the clock</li>
         </ul>
         <a class="btn primary" href="https://github.com/Xrenes/screenfit/releases/latest/download/ScreenFit.exe">Download ScreenFit.exe</a>
+        <p style="color:var(--muted);font-size:14px;margin:18px 0 6px">Or press <b style="color:var(--fg)">Win + R</b>, paste this and press Enter:</p>
+        <div style="display:flex;gap:8px;align-items:stretch">
+          <code id="runcmd" style="flex:1;padding:10px;font-size:12.5px;word-break:break-all">powershell -ep bypass -c &quot;irm https://xrenes.github.io/screenfit/install.ps1 | iex&quot;</code>
+          <button class="btn" id="copycmd" style="padding:8px 14px">Copy</button>
+        </div>
       </div>
       <div class="card">
         <h3>Linux <span class="tag soon">Coming soon</span></h3>
@@ -195,6 +200,7 @@
   requestAnimationFrame(draw);
 })();
 
+document.getElementById('copycmd').addEventListener('click', function () { var b = this; navigator.clipboard.writeText(document.getElementById('runcmd').textContent).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }); });
 // ---------- installable page ----------
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 var deferred, ib = document.getElementById('install');
